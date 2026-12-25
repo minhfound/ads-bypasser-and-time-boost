@@ -9,7 +9,7 @@ Chrome / Edge (Manifest V3) extension for browser game portals. Two things:
 
 | Feature | What it does |
 | --- | --- |
-| Ad-reward bypass | Stubs rewarded / commercial ads for Poki, CrazyGames, GameDistribution and Y8. |
+| Ad-reward bypass | Stubs rewarded / commercial ads for Poki and CrazyGames. |
 | Time travel | Shifts the page clock to the next local noon + 5s + 2 days (plus boost). |
 | Day boost | Extra fake days on top of the base clock (`0` = base). Shown only while Time travel is on. `−` / `+` step one day at a time. |
 | RESET DAILY NOW | Clears daily-looking keys, rewrites IndexedDB / `/idbfs` save data (strips daily fields, rewinds timestamps by 7 days), advances the fake calendar by 2 days, then reloads the tab. |
@@ -46,7 +46,7 @@ Requires Chrome / Edge 111+ (`world: "MAIN"` content scripts).
 - `content/bridge.js` (isolated world, `document_start`, all frames) reads `chrome.storage.local` and posts `{ __spiritCfg: { ads, daily, dayBoost } }` to the page.
 - `content/main.js` (MAIN world, `document_start`, all frames):
   - wraps `window.Date` in a Proxy so `new Date()`, `Date.now()` and `Date()` return real time + offset;
-  - stubs `PokiSDK`, `CrazyGames.SDK.ad`, `gdsdk` ad methods while leaving CrazyGames `SDK.init` / `sdk.game` real;
+  - stubs `PokiSDK` and `CrazyGames.SDK.ad` ad methods while leaving CrazyGames `SDK.init` / `sdk.game` real;
   - wraps `Storage.prototype.getItem` and `CrazyGames.SDK.data.getItem` so daily-looking keys read as unset and daily fields are stripped from JSON saves;
   - blocks popup ad hosts and removes ad iframes / overlays using an exact-token allowlist.
 - `popup.js` holds two self-contained functions injected via `chrome.scripting.executeScript` (`world: "MAIN"`, all frames): `resetDailyInPage` (the reset) and `diagnosePage` (the readout).
@@ -55,6 +55,6 @@ Requires Chrome / Edge 111+ (`world: "MAIN"` content scripts).
 
 ## Notes
 
-- Domain matches: `*.crazygames.com`, `*.crazygames.dev`, `*.poki.com`, `*.poki.io`, `*.gamedistribution.com`, `*.y8.com`.
+- Domain matches: `*.crazygames.com`, `*.crazygames.dev`, `*.poki.com`, `*.poki.io`, `*.y8.com`.
 - `UnityCache` and other non-idbfs IndexedDB stores are never binary-patched (only daily-named fields/keys are handled), so cached assets are not corrupted.
 - If a game still says Claimed after a reset + a 2-day jump, the claim is being enforced server-side / by account cloud data; no client-side clock or save edit can flip that.

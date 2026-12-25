@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "made by minhfound",
   "short_name": "minhfound",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Fakes portal ad SDK callbacks so rewarded ads grant instantly, and shifts the page clock past the daily reset boundary so daily timers fire.",
   "permissions": ["storage", "scripting"],
   "host_permissions": [
@@ -10,7 +10,6 @@
     "*://*.crazygames.dev/*",
     "*://*.poki.com/*",
     "*://*.poki.io/*",
-    "*://*.gamedistribution.com/*",
     "*://*.y8.com/*"
   ],
   "icons": {
@@ -34,7 +33,6 @@
         "*://*.crazygames.dev/*",
         "*://*.poki.com/*",
         "*://*.poki.io/*",
-        "*://*.gamedistribution.com/*",
         "*://*.y8.com/*"
       ],
       "js": ["content/bridge.js"],
@@ -47,7 +45,6 @@
         "*://*.crazygames.dev/*",
         "*://*.poki.com/*",
         "*://*.poki.io/*",
-        "*://*.gamedistribution.com/*",
         "*://*.y8.com/*"
       ],
       "js": ["content/main.js"],

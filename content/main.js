@@ -249,21 +249,9 @@
     if (sdk.data && typeof sdk.data === 'object') patchCrazyData(sdk.data);
   }
 
-  // GameDistribution
-  function patchGD(gd) {
-    if (!gd || (typeof gd !== 'object' && typeof gd !== 'function') || patched.has(gd)) return;
-    hookMethod(gd, 'showAd', () => Promise.resolve());
-    hookMethod(gd, 'preloadAd', () => Promise.resolve());
-    hookMethod(gd, 'cancelAd', noop);
-    hookMethod(gd, 'openConsole', noop);
-    patched.add(gd);
-  }
-
   function tryPatch() {
     if (cfg.ads) {
       try { if (window.PokiSDK) patchPoki(window.PokiSDK); } catch (e) {}
-      try { if (window.gdsdk) patchGD(window.gdsdk); } catch (e) {}
-      try { if (window.GD) patchGD(window.GD); } catch (e) {}
     }
     try { if (window.CrazyGames) patchCrazy(window.CrazyGames); } catch (e) {}
   }
@@ -288,7 +276,7 @@
     } catch (e) {}
   }
 
-  ['PokiSDK', 'CrazyGames', 'gdsdk', 'GD'].forEach(watchGlobal);
+  ['PokiSDK', 'CrazyGames'].forEach(watchGlobal);
 
   setInterval(tryPatch, 100);
   window.addEventListener('DOMContentLoaded', tryPatch, true);
