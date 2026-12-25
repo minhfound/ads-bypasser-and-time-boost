@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "made by minhfound",
+  "short_name": "minhfound",
+  "version": "1.4.2",
+  "description": "Fakes portal ad SDK callbacks so rewarded ads grant instantly, and shifts the page clock past the daily reset boundary so daily timers fire.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "*://*.crazygames.com/*",
+    "*://*.crazygames.dev/*",
+    "*://*.poki.com/*",
+    "*://*.poki.io/*",
+    "*://*.gamedistribution.com/*",
+    "*://*.y8.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "made by minhfound",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.crazygames.com/*",
+        "*://*.crazygames.dev/*",
+        "*://*.poki.com/*",
+        "*://*.poki.io/*",
+        "*://*.gamedistribution.com/*",
+        "*://*.y8.com/*"
+      ],
+      "js": ["content/bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*.crazygames.com/*",
+        "*://*.crazygames.dev/*",
+        "*://*.poki.com/*",
+        "*://*.poki.io/*",
+        "*://*.gamedistribution.com/*",
+        "*://*.y8.com/*"
+      ],
+      "js": ["content/main.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ]
+}

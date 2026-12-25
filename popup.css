@@ -1,0 +1,229 @@
+* { box-sizing: border-box; }
+
+body {
+  width: 280px;
+  margin: 0;
+  padding: 14px;
+  background: #12141a;
+  color: #e8eaf0;
+  font: 13px/1.35 "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 17px;
+  color: #0b0d12;
+  background: linear-gradient(135deg, #ff4d6d, #ffb347);
+}
+
+h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.sub {
+  margin: 1px 0 0;
+  font-size: 11px;
+  color: #8b91a3;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 10px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: #1b1e27;
+  border: 1px solid #262a36;
+  cursor: pointer;
+}
+
+.row.hide {
+  display: none;
+}
+
+.txt {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.desc {
+  font-size: 11px;
+  color: #8b91a3;
+}
+
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 38px;
+  height: 21px;
+  margin: 0;
+  border-radius: 999px;
+  background: #333848;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  flex: none;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2.5px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #9aa1b3;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.switch:checked {
+  background: #ff4d6d;
+}
+
+.switch:checked::after {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+.note {
+  margin: 8px 2px 0;
+  font-size: 11px;
+  color: #8b91a3;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.step {
+  width: 27px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #2b3040;
+  border-radius: 8px;
+  background: #222634;
+  color: #e8eaf0;
+  font: 700 16px/1 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+
+.step:hover {
+  border-color: #ff4d6d;
+  background: #2b3042;
+}
+
+.step:active {
+  transform: scale(0.93);
+}
+
+.num {
+  width: 48px;
+  height: 30px;
+  flex: none;
+  margin: 0;
+  padding: 4px 2px;
+  border: 1px solid #2b3040;
+  border-radius: 8px;
+  background: #0f1117;
+  color: #e8eaf0;
+  font: 600 13px/1 Consolas, "Courier New", monospace;
+  text-align: center;
+  outline: none;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.num:focus {
+  border-color: #ff4d6d;
+}
+
+.num::-webkit-inner-spin-button,
+.num::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  display: none;
+  margin: 0;
+}
+
+.reset {
+  width: 100%;
+  margin-top: 2px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff4d6d, #ff8a3d);
+  color: #14060a;
+  font: 700 12.5px/1 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: filter 0.12s ease, transform 0.06s ease;
+}
+
+.reset:hover { filter: brightness(1.08); }
+.reset:active { transform: scale(0.985); }
+.reset:disabled { filter: grayscale(0.5) brightness(0.8); cursor: default; }
+
+.status {
+  margin: 6px 2px 0;
+  min-height: 14px;
+  font-size: 11px;
+  color: #7ee0a3;
+  word-break: break-word;
+}
+
+.diag {
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 10px;
+  border: 1px solid #2b3040;
+  border-radius: 9px;
+  background: #1b1e27;
+  color: #b9bfd0;
+  font: 600 11px/1 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+.diag:hover { border-color: #3a4156; color: #e8eaf0; }
+
+.diagbox {
+  margin: 8px 0 0;
+  padding: 8px;
+  max-height: 190px;
+  overflow: auto;
+  border-radius: 8px;
+  background: #0c0e13;
+  border: 1px solid #1f2330;
+  color: #93a0b8;
+  font: 10px/1.35 Consolas, "Courier New", monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+  display: none;
+}
+.diagbox.on { display: block; }

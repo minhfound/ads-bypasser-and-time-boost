@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>made by minhfound</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="logo">M</div>
+    <div>
+      <h1>made by minhfound</h1>
+      <p class="sub">ads + daily reset</p>
+    </div>
+  </header>
+
+  <label class="row">
+    <span class="txt">
+      <span class="title">Ad-reward bypass</span>
+      <span class="desc">Poki · CrazyGames · GD</span>
+    </span>
+    <input type="checkbox" id="ads" class="switch">
+  </label>
+
+  <label class="row">
+    <span class="txt">
+      <span class="title">Time travel</span>
+      <span class="desc">clock → noon + 2 days (+boost)</span>
+    </span>
+    <input type="checkbox" id="daily" class="switch">
+  </label>
+
+  <div class="row" id="boostRow">
+    <span class="txt">
+      <span class="title">Day boost</span>
+      <span class="desc">extra fake days · 0 = base</span>
+    </span>
+    <span class="stepper">
+      <button id="boostMinus" class="step" type="button" aria-label="minus one day">−</button>
+      <input type="number" id="boost" class="num" min="0" max="3650" step="1" value="0" inputmode="numeric">
+      <button id="boostPlus" class="step" type="button" aria-label="plus one day">+</button>
+    </span>
+  </div>
+
+  <button id="reset" class="reset" type="button">RESET DAILY NOW</button>
+  <button id="diag" class="diag" type="button">DIAGNOSE</button>
+
+  <p class="note" id="note">toggles reload the tab · RESET jumps +2 days · boost 0 = base clock</p>
+  <p class="status" id="status"></p>
+  <pre class="diagbox" id="diagbox"></pre>
+  <script src="popup.js"></script>
+</body>
+</html>
