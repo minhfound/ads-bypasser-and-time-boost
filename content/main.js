@@ -167,19 +167,63 @@
     }
   }
 
-  // Poki
+  // Poki — the core script ends with `window.PokiSDK[k] = real[k]`, overwriting plain
+  // methods. Lock ours behind no-op setters so core's assignments are swallowed.
+  const POKI_STUBS = {
+    init: () => Promise.resolve(),
+    gameLoadingFinished: noop,
+    gameLoadingProgress: noop,
+    gameLoadingStart: noop,
+    gameInteractive: noop,
+    gameplayStart: noop,
+    gameplayStop: noop,
+    roundStart: noop,
+    roundEnd: noop,
+    happyTime: noop,
+    commercialBreak: (cb) => {
+      if (typeof cb === 'function') setTimeout(() => { try { cb(); } catch (e) {} }, 0);
+      return Promise.resolve();
+    },
+    rewardedBreak: (arg) => {
+      let cb = null;
+      if (typeof arg === 'function') cb = arg;
+      else if (arg && typeof arg === 'object' && typeof arg.onStart === 'function') cb = arg.onStart;
+      if (cb) setTimeout(() => { try { cb(); } catch (e) {} }, 0);
+      return Promise.resolve(true);
+    },
+    displayAd: (a, b, c, d) => {
+      const done = typeof d === 'function' ? d : (typeof c === 'function' ? c : null);
+      const start = typeof a === 'function' ? a : null;
+      if (start) setTimeout(() => { try { start(); } catch (e) {} }, 0);
+      if (done) setTimeout(() => { try { done(); } catch (e) {} }, 0);
+      return Promise.resolve();
+    },
+    destroyAd: () => Promise.resolve(),
+    isAdBlocked: () => false,
+    getLeaderboard: () => Promise.resolve({}),
+    getUser: () => Promise.resolve(null),
+    getToken: () => Promise.resolve(null),
+    login: () => Promise.resolve(),
+  };
+
+  function lockMethod(obj, key, value) {
+    try {
+      Object.defineProperty(obj, key, {
+        configurable: true,
+        enumerable: true,
+        get() { return value; },
+        set() {},
+      });
+      return true;
+    } catch (e) {
+      try { obj[key] = value; } catch (e2) {}
+      return false;
+    }
+  }
+
   function patchPoki(sdk) {
-    if (!sdk || (typeof sdk !== 'object' && typeof sdk !== 'function') || patched.has(sdk)) return;
-    hookMethod(sdk, 'init', () => Promise.resolve());
-    hookMethod(sdk, 'gameLoadingFinished', noop);
-    hookMethod(sdk, 'gameInteractive', noop);
-    hookMethod(sdk, 'gameplayStart', noop);
-    hookMethod(sdk, 'gameplayStop', noop);
-    hookMethod(sdk, 'commercialBreak', ok);
-    hookMethod(sdk, 'rewardedBreak', ok);
-    hookMethod(sdk, 'displayAd', () => Promise.resolve());
-    hookMethod(sdk, 'destroyAd', () => Promise.resolve());
-    patched.add(sdk);
+    if (!sdk || (typeof sdk !== 'object' && typeof sdk !== 'function')) return;
+    for (const k of Object.keys(POKI_STUBS)) lockMethod(sdk, k, POKI_STUBS[k]);
   }
 
   // CrazyGames — only the ad surface is faked; init()/game handshake stay real.
@@ -236,6 +280,7 @@
         get() { return current; },
         set(v) {
           current = v;
+          tryPatch();
           setTimeout(tryPatch, 0);
           setTimeout(tryPatch, 250);
         },

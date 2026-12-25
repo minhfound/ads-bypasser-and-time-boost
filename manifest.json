@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "made by minhfound",
   "short_name": "minhfound",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Fakes portal ad SDK callbacks so rewarded ads grant instantly, and shifts the page clock past the daily reset boundary so daily timers fire.",
   "permissions": ["storage", "scripting"],
   "host_permissions": [
