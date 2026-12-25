@@ -5,8 +5,6 @@ Chrome / Edge (Manifest V3) extension for browser game portals. Two things:
 - **Ad-reward bypass** — fakes the portal ad SDK callbacks so rewarded ads, interstitials and commercial breaks grant instantly instead of playing.
 - **Time travel** — shifts the page clock forward so in-game daily reset timers and daily claims roll over.
 
-Version: **1.4.2**
-
 ## Features
 
 | Feature | What it does |
@@ -54,23 +52,6 @@ Requires Chrome / Edge 111+ (`world: "MAIN"` content scripts).
 - `popup.js` holds two self-contained functions injected via `chrome.scripting.executeScript` (`world: "MAIN"`, all frames): `resetDailyInPage` (the reset) and `diagnosePage` (the readout).
 - The fake clock lands just past **local noon** because some Unity WebGL games reset their daily cycle at 12:00 rather than midnight (e.g. `unmatched-ego-2`).
 - `dayBoost` is seeded into `sessionStorage.__spiritBoost` before reload so the boosted clock is live at `document_start`, before the page's first script runs.
-
-## Project layout
-
-```
-portal-toolkit-extension/
-├── manifest.json        MV3 manifest (name: made by minhfound)
-├── popup.html           popup markup
-├── popup.css            popup styles
-├── popup.js             toggles, Day boost stepper, reset + diagnose injectors
-├── content/
-│   ├── bridge.js        settings bridge (isolated world)
-│   └── main.js          ad stubs + time travel + storage hooks (MAIN world)
-└── icons/
-    ├── icon16.png
-    ├── icon48.png
-    └── icon128.png
-```
 
 ## Notes
 
