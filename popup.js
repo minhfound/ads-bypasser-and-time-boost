@@ -8,9 +8,15 @@ const boostMinusEl = document.getElementById('boostMinus');
 const boostPlusEl = document.getElementById('boostPlus');
 const resetEl = document.getElementById('reset');
 const diagEl = document.getElementById('diag');
-const noteEl = document.getElementById('note');
 const statusEl = document.getElementById('status');
 const diagBox = document.getElementById('diagbox');
+const pillEl = document.getElementById('pill');
+const pillTxtEl = document.getElementById('pillTxt');
+
+function updatePill() {
+  pillEl.classList.toggle('off', !adsEl.checked);
+  pillTxtEl.textContent = adsEl.checked ? 'Enabled' : 'Disabled';
+}
 
 async function activeTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -33,6 +39,7 @@ async function load() {
   dailyEl.checked = s.daily !== false;
   boostEl.value = String(clampBoost(s.dayBoost));
   boostRowEl.classList.toggle('hide', !dailyEl.checked);
+  updatePill();
 }
 
 // Synchronous seed for main.js in every frame before the reload starts.
@@ -46,7 +53,7 @@ async function applyBoost(n) {
   n = clampBoost(n);
   boostEl.value = String(n);
   await chrome.storage.local.set({ dayBoost: n });
-  noteEl.textContent = n === 0
+  statusEl.textContent = n === 0
     ? 'boost cleared — clock → noon + 2 days · reloading…'
     : 'boost +' + n + ' days — clock → noon + ' + (2 + n) + ' days · reloading…';
   const tab = await activeTab();
@@ -73,7 +80,8 @@ boostEl.addEventListener('change', () => { applyBoost(boostEl.value); });
 
 adsEl.addEventListener('change', async () => {
   await chrome.storage.local.set({ ads: adsEl.checked });
-  noteEl.textContent = adsEl.checked ? 'ad bypass on — reloading…' : 'ad bypass off — reloading…';
+  updatePill();
+  statusEl.textContent = adsEl.checked ? 'ad bypass on — reloading…' : 'ad bypass off — reloading…';
   const tab = await activeTab();
   if (tab && tab.id != null) reloadTab(tab.id);
 });
@@ -81,7 +89,7 @@ adsEl.addEventListener('change', async () => {
 dailyEl.addEventListener('change', async () => {
   boostRowEl.classList.toggle('hide', !dailyEl.checked);
   await chrome.storage.local.set({ daily: dailyEl.checked });
-  noteEl.textContent = dailyEl.checked ? 'time travel on — reloading…' : 'real clock — reloading…';
+  statusEl.textContent = dailyEl.checked ? 'time travel on — reloading…' : 'real clock — reloading…';
   const tab = await activeTab();
   if (tab && tab.id != null) reloadTab(tab.id);
 });
