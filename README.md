@@ -5,6 +5,8 @@ Chrome / Edge (Manifest V3) extension for browser game portals. Two things:
 - **Ad-reward bypass** — fakes the portal ad SDK callbacks so rewarded ads, interstitials and commercial breaks grant instantly instead of playing.
 - **Time travel** — shifts the page clock forward so in-game daily reset timers and daily claims roll over.
 
+![Ads Bypasser popup](docs/popup.png)
+
 ## Features
 
 | Feature | What it does |
