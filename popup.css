@@ -27,8 +27,8 @@ header {
   border-radius: 11px;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, #ffb15e, #ff7a2f);
-  box-shadow: 0 4px 14px rgba(255, 122, 48, 0.25);
+  background: none;
+  box-shadow: none;
 }
 
 .logo svg {
