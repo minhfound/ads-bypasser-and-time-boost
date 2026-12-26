@@ -27,11 +27,14 @@ header {
   border-radius: 11px;
   display: grid;
   place-items: center;
-  font-weight: 800;
-  font-size: 18px;
-  color: #1b0e05;
   background: linear-gradient(140deg, #ffb15e, #ff7a2f);
   box-shadow: 0 4px 14px rgba(255, 122, 48, 0.25);
+}
+
+.logo svg {
+  width: 33px;
+  height: 33px;
+  display: block;
 }
 
 .brand {
